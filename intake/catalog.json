@@ -1,0 +1,29 @@
+{
+  "teams": {
+    "data": "Data & Reporting",
+    "app": "Cafe App",
+    "billing": "Billing",
+    "it": "Workplace IT",
+    "onboarding": "Cafe Onboarding",
+    "triage": "Human triage"
+  },
+  "topics": {
+    "reports": {"team": "data", "label": "dashboards, reports and data exports",
+      "keywords": ["dashboard", "report", "reporting", "export", "metric", "numbers", "chart", "spreadsheet", "data"]},
+    "cafe_app": {"team": "app", "label": "tills, menu editor, kitchen screens or online ordering",
+      "keywords": ["till", "point of sale", "card payment", "card reader", "menu editor", "kitchen screen", "online ordering", "receipt", "cafe app", "integration"]},
+    "billing": {"team": "billing", "label": "invoices, refunds and subscription prices",
+      "keywords": ["invoice", "refund", "charged", "charging", "subscription", "discount", "pricing", "billing", "payment method"]},
+    "workplace": {"team": "it", "label": "laptops, accounts, passwords and office network",
+      "keywords": ["laptop", "monitor", "password", "account", "wifi", "vpn", "email client", "printer", "headset", "sign in", "log in"]},
+    "onboarding": {"team": "onboarding", "label": "new cafe set-up and staff training",
+      "keywords": ["new cafe", "opening", "onboarding", "training", "train", "teach", "set up a cafe", "go live"]}
+  },
+  "types": {
+    "problem": {"label": "Something is broken", "needs": ["topic", "what", "impact"]},
+    "request": {"label": "Something new or changed", "needs": ["topic", "what", "impact", "needed_by"]},
+    "access": {"label": "Access", "needs": ["topic", "what", "who"]},
+    "question": {"label": "Question", "needs": ["topic", "what"]}
+  },
+  "target_working_days": {"urgent": 1, "high": 2, "normal": 10, "low": 30}
+}
