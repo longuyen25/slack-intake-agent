@@ -13,23 +13,23 @@ START = datetime(2025, 4, 1, tzinfo=timezone.utc)
 AS_OF = datetime(2025, 6, 30, 16, 0, tzinfo=timezone.utc)
 PEOPLE = ["Maya Lindqvist", "Theo Baptiste", "Ines Okafor", "Ravi Castellan", "Noor Haddad", "Jonah Whitcombe"]
 WORKERS = ["Lena Fairweather", "Marcus Oyelaran", "Sofia Brandt", "Kit Nakamura"]
-CAFES = ["Harbour Street", "Fern Street", "Mill Lane", "Saffron Corner", "Juniper Yard", "Copper Kettle"]
+CUSTOMERS = ["Harborline Health", "Fernwood Logistics", "Millbrook Bank", "Saffron Labs", "Juniper Travel", "Copperleaf Energy"]
 ASKS = [
-    "The sales dashboard is missing {cafe}, so the manager can't plan stock.",
-    "Please add a weekly waste report for {cafe}. It's for the cost review, no rush.",
-    "How is the average order metric worked out on the monthly report?",
-    "The till at {cafe} is slow at lunch and customers are queuing.",
-    "The tills are down at {cafe} and staff cannot take payments.",
-    "Kitchen screens at {cafe} go blank and show an error, staff need to restart them.",
-    "Can we add a seasonal section to the menu editor? It's for the summer launch, no rush.",
-    "The invoice for {cafe} shows the wrong address and their accountant can't submit it.",
-    "Please change the subscription for {cafe} because they closed a second site. By Friday is fine.",
-    "What discount applies to a cafe with three sites?",
+    "The churn dashboard is missing {customer}, so their manager can't plan the renewal.",
+    "Please add a weekly usage report for {customer}. It's for the account review, no rush.",
+    "How is the net revenue retention metric worked out on the monthly report?",
+    "The API is slow for {customer} every morning and customers are complaining.",
+    "The API is down for {customer} and nothing is syncing.",
+    "The mobile app shows an error for {customer}, staff need to restart it every hour.",
+    "Can we add an approval step to the workflow editor? It's for the summer release, no rush.",
+    "The invoice for {customer} shows the wrong seat count and their finance team can't submit it.",
+    "Please change the subscription for {customer} because they moved to annual billing. By Friday is fine.",
+    "What discount applies to a three-year renewal?",
     "My laptop is stuck on the update screen and I can't work.",
     "I need access to the reports workspace.",
     "The office wifi is slow for everyone on the second floor.",
-    "Could you set up training for the new staff at {cafe}? It's for their opening next week.",
-    "Something is wrong and nobody knows who owns it, please help the staff at {cafe}.",
+    "Could you set up training for the new admins at {customer}? It's for their launch next week.",
+    "Something is wrong and nobody knows who owns it, please help the team at {customer}.",
 ]
 
 
@@ -73,7 +73,7 @@ def fill(store: Store, tickets: int = 60) -> None:
     span = (AS_OF - START).days
     for n in range(tickets):
         when = START + timedelta(days=n * span / tickets, hours=rng.uniform(8, 15))
-        text = rng.choice(ASKS).format(cafe=rng.choice(CAFES))
+        text = rng.choice(ASKS).format(customer=rng.choice(CUSTOMERS))
         later(when, lambda n=n, p=rng.choice(PEOPLE), t=text: ask(n, p, t))
     while todo:
         todo.sort(key=lambda item: item[:2])

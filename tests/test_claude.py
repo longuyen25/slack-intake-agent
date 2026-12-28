@@ -9,8 +9,8 @@ import pytest
 from intake.providers import ProviderError, Turn, make_provider
 from intake.providers.claude import SCHEMA, ClaudeProvider
 
-GOOD = {"type": "problem", "topic": "cafe_app", "other_topics": [], "what": "Tills refuse cards", "impact": "Mill Lane",
-        "who": "", "needed_by": "", "trading_stopped": True, "work_blocked": True, "no_rush": False}
+GOOD = {"type": "problem", "topic": "product", "other_topics": [], "what": "API rejects requests", "impact": "Millbrook Bank",
+        "who": "", "needed_by": "", "service_down": True, "work_blocked": True, "no_rush": False}
 
 
 def provider(handler, model=None):
@@ -33,7 +33,7 @@ def read(p, text="hello"):
 def test_good_answer_and_cost():
     p = provider(answer(json.dumps(GOOD)))
     r = read(p)
-    assert (r.topic, r.trading_stopped, r.who) == ("cafe_app", True, None)
+    assert (r.topic, r.service_down, r.who) == ("product", True, None)
     assert p.cost == pytest.approx(0.006)
     assert provider(answer("{}"), model="some-other-model").cost is None
 
@@ -70,7 +70,7 @@ def test_every_failure_becomes_a_provider_error(handler):
 
 def test_outage_ends_in_a_triage_ticket(make_talk, store):
     talk = make_talk(provider(boom(httpx2.ReadTimeout("slow"))))
-    talk.say("The invoice for Mill Lane is wrong and the owner can't submit it")
+    talk.say("The invoice for Millbrook Bank is wrong and their finance team can't submit it")
     assert "Human triage" in talk.say("yes").text
 
 

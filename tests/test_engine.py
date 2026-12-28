@@ -4,8 +4,8 @@ from intake.engine import MAX_QUESTIONS, MAX_TURNS
 from intake.providers import ProviderError, Reading
 from intake.tickets import all_tickets, get_ticket
 
-CLEAR = "The sales dashboard is missing Fern Street, so the manager can't finish the stock order."
-TILLS = "The tills are down at Harbour Street and they cannot take payments."
+CLEAR = "The churn dashboard is missing Fernwood Logistics, so the manager can't finish the renewal forecast."
+OUTAGE = "The API is down for Harborline Health and nothing is syncing."
 
 
 class Fixed:
@@ -33,9 +33,9 @@ def test_complete_request_goes_straight_to_a_draft_and_waits(make_talk, store):
 def test_asks_only_for_what_is_missing(make_talk):
     talk = make_talk()
     assert "What is this about" in talk.say("something is broken, help").text
-    assert "exactly" in talk.say("the kitchen screens").text
+    assert "exactly" in talk.say("the data sync").text
     assert "Who is affected" in talk.say("They go blank after every update").text
-    assert talk.say("The cooks at Mill Lane lose their orders").kind == "draft"
+    assert talk.say("The team at Millbrook Bank see yesterday's numbers").kind == "draft"
 
 
 def test_questions_are_bounded_and_never_repeated(make_talk):
@@ -60,7 +60,7 @@ def test_correction_redrafts_and_cancel_files_nothing(make_talk, store):
     talk = make_talk()
     talk.say(CLEAR)
     assert talk.say("no").kind == "draft"
-    assert talk.say("yes but it is Mill Lane, not Fern Street").kind == "draft"
+    assert talk.say("yes but it is Millbrook Bank, not Fernwood Logistics").kind == "draft"
     assert talk.say("cancel").kind == "cancelled"
     assert all_tickets(store) == []
 
@@ -83,20 +83,20 @@ def test_reply_after_filing_becomes_a_comment(make_talk, store):
 @pytest.mark.parametrize("error", [ProviderError("503"), TimeoutError(), KeyError("bug")])
 def test_provider_down_still_files_a_usable_ticket(make_talk, store, error):
     talk = make_talk(Fixed(error=error))
-    assert talk.say(TILLS).kind == "draft"
+    assert talk.say(OUTAGE).kind == "draft"
     assert talk.say("yes").ticket == "T-1"
     t = get_ticket(store, "T-1")
     assert t.team == "triage" and t.draft["degraded"]
     assert t.draft["priority"] == "urgent"   # an outage is not buried because the model is out too
-    assert t.draft["words"] == [TILLS]
+    assert t.draft["words"] == [OUTAGE]
 
 
 def test_ticket_is_filed_even_if_the_backup_fails_too(make_talk, store):
     talk = make_talk(Fixed(error=ProviderError("x")))
     talk.engine.backup = Fixed(error=RuntimeError("x"))
-    talk.say(TILLS)
+    talk.say(OUTAGE)
     talk.say("yes")
-    assert get_ticket(store, "T-1").draft["words"] == [TILLS]
+    assert get_ticket(store, "T-1").draft["words"] == [OUTAGE]
 
 
 def test_same_message_twice_is_handled_once(make_talk, store):

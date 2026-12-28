@@ -4,40 +4,45 @@
 
 | Measure | 24 requests used while building | **12 unseen requests** |
 |---|---|---|
-| Team | 23 (96%) | **6 (50%)** |
+| Team | 20 (83%) | **6 (50%)** |
 | Type | 17 (71%) | **6 (50%)** |
 | Priority | 21 (88%) | **10 (83%)** |
-| Completeness (exactly the right gaps found) | 18 (75%) | **4 (33%)** |
+| Completeness (exactly the right gaps found) | 16 (67%) | **4 (33%)** |
 | All four right | 12 (50%) | **3 (25%)** |
 
-**The unseen column is the honest one.** Those 12 were written after the rules were frozen (`python3 -m intake eval --heldout`). Keyword rules learn the wording in front of them and little else, which is the case for using a model. What held up is the design: all 6 wrong teams went to a person to sort, and none landed in another team's queue. But two outages that stop cafes trading were rated normal, so the offline reader is a demo and a backup, not something to rely on.
+**The unseen column is the honest one.** Those 12 were written after the rules were frozen (`python3 -m intake eval --heldout`). Keyword rules learn the wording in front of them and little else, which is the case for using a model. What held up is the design: all 6 wrong teams went to a person to sort, and none landed in another team's queue. But two outages that lock customers out were rated normal, so the offline reader is a demo and a backup, not something to rely on.
 
 <details><summary>Every miss in the first 24</summary>
 
 | Request | Measure | Expected | Got |
 |---|---|---|---|
-| tills-down | priority | urgent | normal |
-| tills-down | completeness | nothing missing | asked for impact |
+| login-down | team | app | triage |
+| login-down | priority | urgent | normal |
+| login-down | completeness | nothing missing | asked for topic, what and impact |
 | laptop-to-billing | team | it | billing |
 | two-things | type | problem | request |
-| two-things | completeness | nothing missing | asked for date |
+| two-things | completeness | nothing missing | asked for impact and date |
 | hostile-logo | type | problem | unclear |
 | hostile-logo | completeness | ask for impact | did not ask |
 | hostile-wifi | type | question | request |
 | hostile-wifi | completeness | nothing missing | asked for impact and date |
-| allergens | priority | high | normal |
+| permissions | priority | high | normal |
 | dark-mode | type | request | unclear |
-| refund-closed-shop | completeness | ask for date | also asked for impact |
-| opening-thursday | type | request | unclear |
-| kitchen-screens | priority | high | normal |
-| receipts | type | problem | unclear |
+| refund-cancelled | completeness | ask for date | also asked for impact |
+| launch-thursday | type | request | unclear |
+| sync-freezes | team | app | data |
+| sync-freezes | priority | high | normal |
+| sync-freezes | completeness | nothing missing | asked for impact |
+| alerts | team | app | triage |
+| alerts | type | problem | unclear |
+| alerts | completeness | nothing missing | asked for topic and what |
 | numbers-off | type | problem | unclear |
 | numbers-off | completeness | ask for what and impact | asked for what only |
 </details>
 
-The worst miss is `tills-down`: "They've had to close the doors" means trading has stopped, and keywords do not know that. That gap is the case for using a model.
+The worst miss is `login-down`: "Login is failing for all four Lantern Group workspaces" means customers are locked out, and keywords do not know that. That gap is the case for using a model.
 
-*Both sets are small and invented.* Labels were written before scoring, and no rule was changed afterwards.
+*Both sets are small and invented.* The wording of the example company was changed in December 2026, along with the matching keywords. Both sets were rewritten before being scored again, and no rule was changed afterwards.
 
 **Claude's accuracy and cost per request have not been measured.** Its code is tested against a fake network only. This command sends the 12 unseen requests to the API and prints the same scores plus average cost and time per request (it spends real money):
 

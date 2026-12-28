@@ -38,7 +38,7 @@ def team_for(r: Reading) -> str:
 
 
 def priority_for(r: Reading, needed_by: date | None, today: date) -> str:
-    if r.type == "problem" and r.trading_stopped:
+    if r.type == "problem" and r.service_down:
         return "urgent"
     if r.work_blocked or (needed_by and working_days_between(today, needed_by) <= 2):
         return "high"

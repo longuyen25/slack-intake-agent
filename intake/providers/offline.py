@@ -12,8 +12,8 @@ PROBLEM = (r"\b(broken|error|wrong|not working|doesn't work|isn't|won't|can't|ca
 REQUEST = (r"\b(could (you|we|someone)|can (you|we|someone)|please|pls|we need|i need|i'd like|would like|"
            r"would be (nice|good|great)|set up|create|add|change|update|build)\b")
 QUESTION = r"^\W*(how|what|what's|why|when|where|who|which|is|are|does|do)\b"
-TRADING_STOPPED = (r"\b(can't|cannot|unable to|not able to) (trade|serve|open|take (any )?(orders|payments?))\b|"
-                   r"\btills? (is|are) (all )?down\b")
+SERVICE_DOWN = (r"\bcustomers? (can't|cannot|are unable to|are not able to) (log in|sign in|use the (product|app)|reach the api)\b|"
+                r"\b(api|app|product|platform|service|sign-on) (is|are) (all )?down\b")
 BLOCKED = (r"\b(can't|cannot|unable to) (do|work|export|log|sign|send|finish|save|get|see|submit)\b|"
            r"\b(blocked|locked out|at a standstill|by hand|unsafe|injur\w*)\b")
 NO_RUSH = r"\b(no rush|no hurry|whenever|not urgent|nice to have|some ?day)\b"
@@ -77,7 +77,7 @@ class OfflineProvider:
             kind = "question"
 
         r = Reading(type=kind, topic=topics[0] if topics else None, other_topics=topics[1:])
-        r.trading_stopped = has(TRADING_STOPPED, text)
+        r.service_down = has(SERVICE_DOWN, text)
         r.work_blocked = has(BLOCKED, text)
         r.no_rush = has(NO_RUSH, text)
         if topics and len(clean[0].split()) >= 6:

@@ -1,23 +1,23 @@
 {
   "teams": {
     "data": "Data & Reporting",
-    "app": "Cafe App",
+    "app": "Product Support",
     "billing": "Billing",
     "it": "Workplace IT",
-    "onboarding": "Cafe Onboarding",
+    "onboarding": "Customer Onboarding",
     "triage": "Human triage"
   },
   "topics": {
     "reports": {"team": "data", "label": "dashboards, reports and data exports",
       "keywords": ["dashboard", "report", "reporting", "export", "metric", "numbers", "chart", "spreadsheet", "data"]},
-    "cafe_app": {"team": "app", "label": "tills, menu editor, kitchen screens or online ordering",
-      "keywords": ["till", "point of sale", "card payment", "card reader", "menu editor", "kitchen screen", "online ordering", "receipt", "cafe app", "integration"]},
+    "product": {"team": "app", "label": "the product: API, integrations, single sign-on, workflow editor or mobile app",
+      "keywords": ["api", "webhook", "single sign-on", "sso", "workflow editor", "data sync", "mobile app", "notification", "product", "integration"]},
     "billing": {"team": "billing", "label": "invoices, refunds and subscription prices",
       "keywords": ["invoice", "refund", "charged", "charging", "subscription", "discount", "pricing", "billing", "payment method"]},
     "workplace": {"team": "it", "label": "laptops, accounts, passwords and office network",
       "keywords": ["laptop", "monitor", "password", "account", "wifi", "vpn", "email client", "printer", "headset", "sign in", "log in"]},
-    "onboarding": {"team": "onboarding", "label": "new cafe set-up and staff training",
-      "keywords": ["new cafe", "opening", "onboarding", "training", "train", "teach", "set up a cafe", "go live"]}
+    "onboarding": {"team": "onboarding", "label": "new customer set-up and training",
+      "keywords": ["new customer", "kickoff", "onboarding", "training", "train", "teach", "set up a customer", "go live"]}
   },
   "types": {
     "problem": {"label": "Something is broken", "needs": ["topic", "what", "impact"]},

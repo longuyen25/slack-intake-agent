@@ -1,15 +1,15 @@
 [
   {"title": "A clear request needs no questions", "user": "Maya Lindqvist", "messages": [
-    "The weekly waste report is missing three cafes, so their managers can't finish the food cost review.",
+    "The weekly churn report is missing three customers, so their managers can't finish the renewal forecast.",
     "yes"]},
   {"title": "A vague one gets asked only for what is missing", "user": "Theo Baptiste", "messages": [
     "something is broken, help",
-    "the kitchen screens",
-    "They go blank after every update and need a restart",
-    "Fern Street and Mill Lane, the cooks lose the order queue",
+    "the data sync",
+    "It stops after every release and needs a restart",
+    "Fernwood Logistics and Millbrook Bank, their teams see yesterday's numbers",
     "yes"]},
   {"title": "Two topics, addressed to the wrong team, then corrected", "user": "Ines Okafor", "messages": [
-    "Hi Workplace IT, please correct the address on the invoice for Saffron Corner, and their dashboard could use a new logo too. It's for their accountant.",
+    "Hi Workplace IT, please correct the seat count on the invoice for Saffron Labs, and their dashboard could use a new logo too. It's for their finance team.",
     "by Friday",
     "The invoice number is 2087",
     "yes"]},
@@ -18,9 +18,9 @@
     "just me, it is a bit annoying",
     "yes"]},
   {"title": "The AI provider is down", "user": "Noor Haddad", "provider_down": true, "messages": [
-    "The tills are down at Harbour Street and they cannot take payments.",
+    "The API is down for Harborline Health and nothing is syncing.",
     "yes"]},
   {"title": "Slack delivers the same message twice", "user": "Jonah Whitcombe", "redeliver": true, "messages": [
-    "What is the subscription price for a second cafe?",
+    "What is the subscription price for a second workspace?",
     "yes"]}
 ]

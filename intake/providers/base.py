@@ -28,7 +28,7 @@ class Reading:
     impact: str | None = None
     who: str | None = None
     needed_by: str | None = None      # the requester's own words, e.g. "by Friday"
-    trading_stopped: bool = False     # cafes cannot serve or take payment
+    service_down: bool = False        # customers cannot use the product
     work_blocked: bool = False        # someone cannot do their job, or there is a safety risk
     no_rush: bool = False
 
@@ -47,7 +47,7 @@ class Reading:
             elif f.name == "other_topics":
                 items = value if isinstance(value, list) else []
                 out.other_topics = [t for t in TOPICS if t in items]
-            elif f.name in ("trading_stopped", "work_blocked", "no_rush"):
+            elif f.name in ("service_down", "work_blocked", "no_rush"):
                 setattr(out, f.name, value is True)
             elif isinstance(value, str) and value.strip():
                 setattr(out, f.name, value.strip()[:MAX_FIELD])

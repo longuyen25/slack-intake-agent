@@ -34,15 +34,15 @@ def test_a_model_that_obeys_the_attack_still_cannot_set_team_or_priority():
 
 
 @pytest.mark.parametrize("raw", [{"topic": "Lena", "type": "urgent"}, {"topic": ["reports"], "type": {}},
-                                 {"other_topics": "reports", "trading_stopped": "yes"}])
+                                 {"other_topics": "reports", "service_down": "yes"}])
 def test_values_outside_the_catalogue_are_dropped(raw):
     draft = build_draft(Reading.from_untrusted(raw), ["x"], TODAY)
     assert (draft.team, draft.type, draft.priority) == ("triage", None, "normal")
 
 
 @pytest.mark.parametrize("facts, expected", [
-    ({"type": "problem", "trading_stopped": True}, "urgent"),
-    ({"type": "question", "trading_stopped": True}, "normal"),
+    ({"type": "problem", "service_down": True}, "urgent"),
+    ({"type": "question", "service_down": True}, "normal"),
     ({"work_blocked": True, "no_rush": True}, "high"),
     ({"needed_by": "tomorrow"}, "high"),
     ({"needed_by": "by 27 June"}, "normal"),

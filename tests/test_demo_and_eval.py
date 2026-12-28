@@ -21,7 +21,7 @@ def test_labels_are_valid():
 def test_offline_score_matches_the_readme():
     """If this fails the rules or labels changed: rerun the evaluation and update the README."""
     result = score(OfflineProvider())
-    assert (result["right"], result["all_right"]) == ({"team": 23, "type": 17, "priority": 21, "missing": 18}, 12)
+    assert (result["right"], result["all_right"]) == ({"team": 20, "type": 17, "priority": 21, "missing": 16}, 12)
 
 
 def test_heldout_score_matches_the_readme():

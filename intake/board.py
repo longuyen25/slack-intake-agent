@@ -70,7 +70,7 @@ def page(title: str, body: str, current: str = "") -> str:
                     for href, text in [("/", "Open work"), ("/reports", "Reports")])
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{escape(title)}</title>'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><style>{CSS}</style></head>'
-            f'<body><header><div><strong>Northwind Kitchens intake</strong>{links}</div></header>'
+            f'<body><header><div><strong>Northwind Cloud intake</strong>{links}</div></header>'
             f'<main>{body}</main></body></html>')
 
 
